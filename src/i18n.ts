@@ -1,36 +1,28 @@
-export type LangCode = "en" | "uk" | "es" | "de" | "fr" | "it" | "pt" | "pl" | "tr" | "hi" | "ja" | "ko";
+export type LangCode = "en" | "uk" | "pl" | "de" | "fr" | "es" | "it" | "ja" | "zh" | "ko" | "th" | "hi";
+export type DocCategory = "auto" | "contract" | "receipt" | "medical" | "translate";
 
-export interface LangOption {
-  code: LangCode;
-  label: string;
-}
-
-export const LANGUAGES: LangOption[] = [
-  { code: "en", label: "EN" },
-  { code: "uk", label: "UK" },
-  { code: "es", label: "ES" },
-  { code: "de", label: "DE" },
-  { code: "fr", label: "FR" },
-  { code: "it", label: "IT" },
-  { code: "pt", label: "PT" },
-  { code: "pl", label: "PL" },
-  { code: "tr", label: "TR" },
-  { code: "hi", label: "HI" },
-  { code: "ja", label: "JA" },
-  { code: "ko", label: "KO" },
+export const LANGUAGES: { code: LangCode; label: string }[] = [
+  { code: "en", label: "EN" }, { code: "uk", label: "UK" }, { code: "pl", label: "PL" },
+  { code: "de", label: "DE" }, { code: "fr", label: "FR" }, { code: "es", label: "ES" },
+  { code: "it", label: "IT" }, { code: "ja", label: "JA" }, { code: "zh", label: "ZH" },
+  { code: "ko", label: "KO" }, { code: "th", label: "TH" }, { code: "hi", label: "HI" },
 ];
 
 export interface CopyPack {
-  subtitle: string;
+  mission: string;
+  activeLabel: string;
+  howTitle: string;
+  howSteps: string[];
+  cats: Record<DocCategory, string>;
   keyPlaceholder: string;
   saveKey: string;
   resetKey: string;
-  planFree: string;
-  planPro: string;
   pickCamera: string;
   pickFile: string;
   scanBtn: string;
   scanning: string;
+  testTrap: string;
+  testSafe: string;
   zeroRetention: string;
   docType: string;
   totalAmount: string;
@@ -42,67 +34,69 @@ export interface CopyPack {
   riskAttention: string;
   riskWarning: string;
   clearBtn: string;
+  copyBtn: string;
+  copiedBtn: string;
 }
 
 const EN: CopyPack = {
-  subtitle: "AI Document, Contract & Receipt Analyzer",
+  mission: "YOUR DOCUMENT GUARD — our mission",
+  activeLabel: "SCANNER ACTIVE",
+  howTitle: "How it works",
+  howSteps: [
+    "1. Snap a photo or upload a PDF (contract, receipt, bill, or medical instruction).",
+    "2. AI reads the text in RAM (Zero-Retention), checks math & detects hidden clauses.",
+    "3. Get a clear plain-language summary and red-flag alert in your chosen language.",
+    "4. Free tier includes 3 scans/day; enter an ATOL SHIELD key for unlimited scans.",
+  ],
+  cats: { auto: "Auto Detect", contract: "Contract / Legal", receipt: "Receipt / Bill", medical: "Medical / Manual", translate: "Translate / Plain" },
   keyPlaceholder: "ATOL SHIELD Key (optional for unlimited)",
-  saveKey: "Activate",
-  resetKey: "Reset",
-  planFree: "FREE (3/day)",
-  planPro: "PRO UNLIMITED",
-  pickCamera: "Take Photo",
-  pickFile: "Upload File / PDF",
-  scanBtn: "Analyze Document",
-  scanning: "Scanning in RAM...",
+  saveKey: "Activate", resetKey: "Reset",
+  pickCamera: "Take Photo", pickFile: "Upload File / PDF",
+  scanBtn: "Analyze Document", scanning: "Scanning in RAM...",
+  testTrap: "Test Trap Doc", testSafe: "Test Clean Receipt",
   zeroRetention: "Zero-Retention: Files are processed in memory and never stored.",
-  docType: "Document Type",
-  totalAmount: "Total Amount",
-  summaryTitle: "Plain-Language Summary",
-  keyPointsTitle: "Key Facts & Conditions",
-  trapsTitle: "Hidden Traps & Red Flags",
-  noTraps: "No hidden fees, traps, or arithmetic errors detected.",
-  riskSafe: "SAFE & CLEAR",
-  riskAttention: "NEEDS ATTENTION",
-  riskWarning: "HIGH RISK / TRAPS",
-  clearBtn: "New Scan",
+  docType: "Document Type", totalAmount: "Total Amount",
+  summaryTitle: "Plain-Language Summary", keyPointsTitle: "Key Facts & Conditions",
+  trapsTitle: "Hidden Traps & Red Flags", noTraps: "No hidden fees, traps, or arithmetic errors detected.",
+  riskSafe: "SAFE & CLEAR", riskAttention: "NEEDS ATTENTION", riskWarning: "HIGH RISK / TRAPS",
+  clearBtn: "Clear", copyBtn: "Copy Report", copiedBtn: "Copied!",
 };
 
 const UK: CopyPack = {
-  subtitle: "ШІ-аналізатор документів, договорів та чеків",
+  mission: "ВАШ ЗАХИСНИК ДОКУМЕНТІВ — наша місія",
+  activeLabel: "СКАНЕР АКТИВНИЙ",
+  howTitle: "Як це працює",
+  howSteps: [
+    "1. Зробіть фото або завантажте PDF (договір, чек, платіжку чи інструкцію).",
+    "2. ШІ перевіряє текст в оперативній пам'яті (Zero-Retention), звіряє суми та шукає пастки.",
+    "3. Отримайте пояснення простою мовою та список ризиків обраною мовою.",
+    "4. Безкоштовно доступно 3 скани/день; введіть ключ ATOL SHIELD для безліміту.",
+  ],
+  cats: { auto: "Автовибір", contract: "Договір / Юр.", receipt: "Чек / Рахунок", medical: "Мед. / Інструкція", translate: "Переклад / Суть" },
   keyPlaceholder: "Ключ ATOL SHIELD (для безліміту)",
-  saveKey: "Активувати",
-  resetKey: "Скинути",
-  planFree: "FREE (3/день)",
-  planPro: "PRO БЕЗЛІМІТ",
-  pickCamera: "Зробити фото",
-  pickFile: "Завантажити файл / PDF",
-  scanBtn: "Аналізувати документ",
-  scanning: "Сканування в пам'яті...",
-  zeroRetention: "Zero-Retention: файли обробляються в оперативній пам'яті і ніколи не зберігаються.",
-  docType: "Тип документа",
-  totalAmount: "Загальна сума",
-  summaryTitle: "Суть документа простою мовою",
-  keyPointsTitle: "Ключові факти та умови",
-  trapsTitle: "Приховані пастки та ризики",
-  noTraps: "Прихованих комісій, пасток або помилок у розрахунках не виявлено.",
-  riskSafe: "БЕЗПЕЧНО",
-  riskAttention: "ПОТРЕБУЄ УВАГИ",
-  riskWarning: "ВИСОКИЙ РИЗИК / ПАСТКИ",
-  clearBtn: "Новий скан",
+  saveKey: "Активувати", resetKey: "Скинути",
+  pickCamera: "Зробити фото", pickFile: "Файл / PDF",
+  scanBtn: "Аналізувати документ", scanning: "Сканування в пам'яті...",
+  testTrap: "Тест: Пастка", testSafe: "Тест: Чистий чек",
+  zeroRetention: "Zero-Retention: файли обробляються в пам'яті і ніколи не зберігаються.",
+  docType: "Тип документа", totalAmount: "Загальна сума",
+  summaryTitle: "Суть документа простою мовою", keyPointsTitle: "Ключові факти та умови",
+  trapsTitle: "Приховані пастки та ризики", noTraps: "Прихованих комісій, пасток або помилок у розрахунках не виявлено.",
+  riskSafe: "БЕЗПЕЧНО", riskAttention: "ПОТРЕБУЄ УВАГИ", riskWarning: "ВИСОКИЙ РИЗИК / ПАСТКИ",
+  clearBtn: "Очистити", copyBtn: "Копіювати звіт", copiedBtn: "Скопійовано!",
 };
 
 const EXTRA: Partial<Record<LangCode, Partial<CopyPack>>> = {
-  es: { subtitle: "Analizador IA de documentos y recibos", scanBtn: "Analizar documento", clearBtn: "Nuevo escaneo" },
-  de: { subtitle: "KI-Dokumenten- & Beleg-Scanner", scanBtn: "Dokument prüfen", clearBtn: "Neuer Scan" },
-  fr: { subtitle: "Analyseur IA de documents et reçus", scanBtn: "Analyser le document", clearBtn: "Nouveau scan" },
-  it: { subtitle: "Analizzatore IA di documenti e ricevute", scanBtn: "Analizza documento", clearBtn: "Nuova scansione" },
-  pt: { subtitle: "Analisador IA de documentos e recibos", scanBtn: "Analisar documento", clearBtn: "Novo scan" },
-  pl: { subtitle: "Analizator AI dokumentów i paragonów", scanBtn: "Analizuj dokument", clearBtn: "Nowy skan" },
-  tr: { subtitle: "Yapay Zeka Belge ve Fiş Analizörü", scanBtn: "Belgeyi Analiz Et", clearBtn: "Yeni Tarama" },
-  hi: { subtitle: "AI दस्तावेज़ और रसीद विश्लेषक", scanBtn: "दस्तावेज़ जांचें", clearBtn: "नया स्कैन" },
-  ja: { subtitle: "AI書類・レシート解析スキャナー", scanBtn: "書類を解析する", clearBtn: "新規スキャン" },
-  ko: { subtitle: "AI 문서 및 영수증 분석 스캐너", scanBtn: "문서 분석하기", clearBtn: "새 스캔" },
+  pl: { howTitle: "Jak to działa", pickCamera: "Zrób zdjęcie", pickFile: "Plik / PDF", scanBtn: "Analizuj dokument", testTrap: "Test: Pułapka", testSafe: "Test: Paragon", copyBtn: "Kopiuj raport" },
+  de: { howTitle: "So funktioniert's", pickCamera: "Foto machen", pickFile: "Datei / PDF", scanBtn: "Dokument prüfen", testTrap: "Test: Falle", testSafe: "Test: Beleg", copyBtn: "Bericht kopieren" },
+  fr: { howTitle: "Comment ça marche", pickCamera: "Prendre photo", pickFile: "Fichier / PDF", scanBtn: "Analyser", testTrap: "Test: Piège", testSafe: "Test: Reçu", copyBtn: "Copier le rapport" },
+  es: { howTitle: "Cómo funciona", pickCamera: "Tomar foto", pickFile: "Archivo / PDF", scanBtn: "Analizar", testTrap: "Test: Trampa", testSafe: "Test: Recibo", copyBtn: "Copiar informe" },
+  it: { howTitle: "Come funziona", pickCamera: "Scatta foto", pickFile: "File / PDF", scanBtn: "Analizza", testTrap: "Test: Trappola", testSafe: "Test: Ricevuta", copyBtn: "Copia report" },
+  ja: { howTitle: "使い方", pickCamera: "写真を撮る", pickFile: "ファイル / PDF", scanBtn: "書類を解析", testTrap: "テスト: 罠契約", testSafe: "テスト: レシート", copyBtn: "結果をコピー" },
+  zh: { howTitle: "使用说明", pickCamera: "拍照扫描", pickFile: "上传文件 / PDF", scanBtn: "分析文档", testTrap: "测试：陷阱合同", testSafe: "测试：正常小票", copyBtn: "复制报告" },
+  ko: { howTitle: "사용 방법", pickCamera: "사진 촬영", pickFile: "파일 / PDF", scanBtn: "문서 분석", testTrap: "테스트: 함정 계약", testSafe: "테스트: 영수증", copyBtn: "보고서 복사" },
+  th: { howTitle: "วิธีการทำงาน", pickCamera: "ถ่ายรูป", pickFile: "ไฟล์ / PDF", scanBtn: "วิเคราะห์เอกสาร", testTrap: "ทดสอบ: สัญญาแฝง", testSafe: "ทดสอบ: ใบเสร็จ", copyBtn: "คัดลอกรายงาน" },
+  hi: { howTitle: "यह कैसे काम करता है", pickCamera: "फ़ोटो लें", pickFile: "फ़ाइल / PDF", scanBtn: "दस्तावेज़ जांचें", testTrap: "टेस्ट: छिपी शर्तें", testSafe: "टेस्ट: सही रसीद", copyBtn: "रिपोर्ट कॉपी करें" },
 };
 
 export function getCopy(lang: LangCode): CopyPack {
