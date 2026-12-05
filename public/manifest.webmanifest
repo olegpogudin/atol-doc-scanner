@@ -1,8 +1,10 @@
 {
+  "id": "/?twa=1",
   "name": "ATOL DOC SCANNER",
   "short_name": "ATOL Scanner",
   "description": "AI Document, Contract & Receipt Analyzer by ATOL SHIELD",
-  "start_url": "/",
+  "start_url": "/?twa=1",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#060b19",
   "theme_color": "#060b19",
@@ -12,8 +14,15 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
+
 
