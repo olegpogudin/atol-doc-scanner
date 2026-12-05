@@ -264,14 +264,16 @@ export default function App() {
                 <div style={{ fontWeight: 800, color: "#f8fafc" }}>{t.planPersTitle}</div>
                 <div style={{ fontSize: 11, color: "#94a3b8" }}>{t.planPersDesc}</div>
               </div>
-              <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#10b981", color: "#042f2e", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $2.99</a>
+              <a href={"https://" + "app.agentaos.ai/pay/5_dwK13BH-NaDyFGs79Qvw"
+              } target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#10b981", color: "#042f2e", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $2.99</a>
             </div>
             <div style={{ background: "#060b19", border: "1px solid #1e293b", borderRadius: 9, padding: 9, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <div>
                 <div style={{ fontWeight: 800, color: "#f8fafc" }}>{t.planFamTitle}</div>
                 <div style={{ fontSize: 11, color: "#94a3b8" }}>{t.planFamDesc}</div>
               </div>
-              <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#f59e0b", color: "#1c1917", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $5.99</a>
+              <a href={"https://" + "app.agentaos.ai/pay/3SkLkExxngTunCLuDoa6PQ"
+              } target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#f59e0b", color: "#1c1917", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $5.99</a>
             </div>
             <div style={{ fontSize: 11, color: "#5eead4" }}>{t.planKeyNote}</div>
           </div>
