@@ -95,15 +95,16 @@ export async function scanDocument(
   fileBase64: string,
   mimeType: string,
   lang: string,
-  apiKey: string
+  apiKey: string,
+  signal?: AbortSignal
 ): Promise<DocScanResult> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (apiKey.trim()) headers["X-API-Key"] = apiKey.trim();
 
   const res = await fetch(`${API_BASE}/api/doc-scan`, {
-      
     method: "POST",
     headers,
+    signal,
     body: JSON.stringify({
       file_base64: fileBase64,
       mime_type: mimeType.startsWith("image/") ? "image/jpeg" : mimeType,
@@ -113,7 +114,17 @@ export async function scanDocument(
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.detail || `Server error (${res.status})`);
+    const d = (err as { detail?: unknown })?.detail;
+    const msg =
+      typeof d === "string"
+        ? d
+        : Array.isArray(d)
+        ? d.map((x: any) => x?.msg || JSON.stringify(x)).join("; ")
+        : d
+        ? JSON.stringify(d)
+        : `Server error (${res.status})`;
+    throw new Error(msg);
   }
   return res.json();
 }
+
