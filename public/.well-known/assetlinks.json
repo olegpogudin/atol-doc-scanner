@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.atol_doc_scanner.twa",
+    "sha256_cert_fingerprints": ["7F:91:03:89:F4:57:54:57:16:E1:5D:51:A9:C2:EC:B4:1E:A7:38:D3:FB:DE:7F:DE:0C:4D:63:BB:E1:54:32:F4"]
+  }
+}]
