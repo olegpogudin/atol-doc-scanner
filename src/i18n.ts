@@ -13,6 +13,8 @@ export interface CopyPack {
   activeLabel: string;
   howTitle: string;
   howSteps: string[];
+  leadHint: string;
+  
   cats: Record<DocCategory, string>;
   keyPlaceholder: string;
   saveKey: string;
@@ -48,6 +50,8 @@ const EN: CopyPack = {
     "3. Get a clear plain-language summary and red-flag alert in your chosen language.",
     "4. Free tier includes 3 scans/day; enter an ATOL SHIELD key for unlimited scans.",
   ],
+  leadHint: "Check any contract, receipt, bill, or medical instruction before signing or paying",
+  
   cats: { auto: "Auto Detect", contract: "Contract / Legal", receipt: "Receipt / Bill", medical: "Medical / Manual", translate: "Translate / Plain" },
   keyPlaceholder: "ATOL SHIELD Key (optional for unlimited)",
   saveKey: "Activate", resetKey: "Reset",
@@ -72,6 +76,8 @@ const UK: CopyPack = {
     "3. Отримайте пояснення простою мовою та список ризиків обраною мовою.",
     "4. Безкоштовно доступно 3 скани/день; введіть ключ ATOL SHIELD для безліміту.",
   ],
+  leadHint: "Перевірте договір, чек, платіжку чи інструкцію перед підписом або оплатою",
+  
   cats: { auto: "Автовибір", contract: "Договір / Юр.", receipt: "Чек / Рахунок", medical: "Мед. / Інструкція", translate: "Переклад / Суть" },
   keyPlaceholder: "Ключ ATOL SHIELD (для безліміту)",
   saveKey: "Активувати", resetKey: "Скинути",
