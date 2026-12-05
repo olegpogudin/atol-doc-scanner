@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  AlertTriangle, Camera, Check, CheckCircle2, Copy, FileText,
+  AlertTriangle, Camera, Check, CheckCircle2, Copy, CreditCard, FileText,
   HelpCircle, KeyRound, Loader2, RotateCcw, Sparkles, Upload,
 } from "lucide-react";
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
@@ -57,8 +57,8 @@ export default function App() {
   const t = getCopy(lang);
   const [apiKey, setApiKey] = useState<string>(() => getSavedKey() || localStorage.getItem("atol_shield_key") || "");
   const [keyInput, setKeyInput] = useState<string>(() => getSavedKey() || localStorage.getItem("atol_shield_key") || "");
-  const [showKeyBox, setShowKeyBox] = useState<boolean>(false);
-  const [showHow, setShowHow] = useState<boolean>(false);
+  const [panel, setPanel] = useState<"none" | "key" | "how" | "plans">("none");
+  const [legal, setLegal] = useState<"none" | "terms" | "privacy" | "refund">("none");
   const [category, setCategory] = useState<DocCategory>("auto");
   const [plan, setPlan] = useState<string>("FREE");
   const [keyError, setKeyError] = useState<string>("");
@@ -90,9 +90,8 @@ export default function App() {
   const handleSaveKey = () => {
     playClick(760);
     const trimmed = keyInput.trim();
-    setApiKey(trimmed);
-    setSavedKey(trimmed);
-    if (trimmed) setShowKeyBox(false);
+    setApiKey(trimmed); setSavedKey(trimmed);
+    if (trimmed) setPanel("none");
   };
 
   const handleResetKey = () => {
@@ -117,13 +116,13 @@ export default function App() {
     playClick(720);
     setLoading(true); setError("");
     try {
-      const langHint = `${lang} (focus: ${category})`;
-      const res = await scanDocument(fileB64, mimeType, langHint, apiKey);
+      const res = await scanDocument(fileB64, mimeType, `${lang} (focus: ${category})`, apiKey);
       setResult(res);
       playClick(880);
     } catch (err: any) { setError(err?.message || "Scan failed"); }
     finally { setLoading(false); }
   };
+
   const handleClear = () => {
     playClick(500);
     setFileName(""); setMimeType(""); setFileB64(""); setPreviewUrl(""); setResult(null); setError("");
@@ -131,8 +130,7 @@ export default function App() {
 
   const handleDemo = (kind: "trap" | "safe") => {
     playClick(kind === "trap" ? 560 : 780);
-    setError("");
-    setResult(DEMO_RESULTS[kind]);
+    setError(""); setResult(DEMO_RESULTS[kind]);
   };
 
   const handleCopyReport = () => {
@@ -144,10 +142,7 @@ export default function App() {
       `${t.summaryTitle}: ${result.summary}`,
       ...(result.hidden_traps.length ? [`${t.trapsTitle}: ${result.hidden_traps.join("; ")}`] : []),
     ];
-    navigator.clipboard?.writeText(lines.join("\n")).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    }).catch(() => {});
+    navigator.clipboard?.writeText(lines.join("\n")).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {});
   };
 
   const riskBadge = (level: DocScanResult["risk_level"]) => {
@@ -157,17 +152,18 @@ export default function App() {
   };
 
   const catsOrder: DocCategory[] = ["contract", "receipt", "medical", "translate", "auto"];
+  const isAdmin = plan === "ADMIN";
+    
 
   return (
     <div style={{ minHeight: "100vh", background: "#060b19", color: "#e2e8f0", padding: "14px 12px 32px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       <style>{`@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }`}</style>
       <div style={{ maxWidth: 520, margin: "0 auto" }}>
-        {/* Top Brand Bar */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <img src="/icon-512.png" alt="ATOL" style={{ width: 42, height: 42, borderRadius: 11, border: "1px solid rgba(45,212,191,0.35)" }} />
             <div>
-              <div style={{ fontWeight: 900, fontSize: 17, letterSpacing: "0.03em", color: "#f8fafc" }}>ATOL DOC SCANNER</div>
+              <div style={{ fontWeight: 900, fontSize: 17, letterSpacing: "0.03em", color: "#34d399" }}>ATOL DOC SCANNER</div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#34d399", marginTop: 2 }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10b981", animation: "pulseDot 1.6s infinite" }} />
                 <span>{t.activeLabel} · PLAN: {plan}</span>
@@ -175,12 +171,12 @@ export default function App() {
             </div>
           </div>
           <button
-            onClick={() => { playClick(680); setShowKeyBox((v) => !v); }}
+            onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
             style={{
               display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 999,
-              border: plan === "FREE" ? "1px solid #334155" : "1px solid #10b981",
-              background: plan === "FREE" ? "#0f172a" : "rgba(16,185,129,0.18)",
-              color: plan === "FREE" ? "#cbd5e1" : "#6ee7b7", fontWeight: 800, fontSize: 11, cursor: "pointer",
+              border: isAdmin ? "1px solid #f59e0b" : plan === "FREE" ? "1px solid #334155" : "1px solid #10b981",
+              background: isAdmin ? "rgba(245,158,11,0.14)" : plan === "FREE" ? "#0f172a" : "rgba(16,185,129,0.18)",
+              color: isAdmin ? "#fbbf24" : plan === "FREE" ? "#cbd5e1" : "#6ee7b7", fontWeight: 800, fontSize: 11, cursor: "pointer",
             }}
           >
             <KeyRound size={13} />
@@ -188,13 +184,11 @@ export default function App() {
           </button>
         </div>
 
-        {/* Gold Mission Banner */}
         <div style={{ textAlign: "center", padding: "6px 10px", borderRadius: 10, marginBottom: 10, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.35)", color: "#fbbf24", fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
           {t.mission}
         </div>
 
-        {/* Collapsible Key Drawer */}
-        {showKeyBox && (
+        {panel === "key" && (
           <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 12, padding: 10, marginBottom: 10 }}>
             <div style={{ display: "flex", gap: 6 }}>
               <input
@@ -208,7 +202,6 @@ export default function App() {
           </div>
         )}
 
-        {/* 6x2 Language Grid */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 5, marginBottom: 10 }}>
           {LANGUAGES.map((item) => (
             <button
@@ -226,21 +219,55 @@ export default function App() {
           ))}
         </div>
 
-        {/* How it works Accordion */}
-        <button
-          onClick={() => { playClick(660); setShowHow((v) => !v); }}
-          style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "8px", borderRadius: 10, border: "1px solid #1e293b", background: "#0b1326", color: "#cbd5e1", fontSize: 12, fontWeight: 700, marginBottom: 10, cursor: "pointer" }}
-        >
-          <HelpCircle size={14} style={{ color: "#2dd4bf" }} />
-          <span>{t.howTitle}</span>
-        </button>
-        {showHow && (
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
+          <button
+            onClick={() => { playClick(660); setPanel((p) => (p === "how" ? "none" : "how")); }}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid #1e293b", background: "#0b1326", color: "#f8fafc", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+          >
+            <HelpCircle size={14} style={{ color: "#2dd4bf" }} />
+            <span>{t.howTitle}</span>
+          </button>
+          <button
+            onClick={() => { playClick(700); setPanel((p) => (p === "plans" ? "none" : "plans")); }}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid rgba(245,158,11,0.45)", background: "rgba(245,158,11,0.12)", color: "#fbbf24", fontSize: 12, fontWeight: 800, cursor: "pointer" }}
+          >
+            <CreditCard size={14} />
+            <span>✦ {t.plansBtn}</span>
+          </button>
+        </div>
+
+        <div style={{ textAlign: "center", fontSize: 12, color: "#cbd5e1", lineHeight: 1.4, marginBottom: 11, padding: "0 6px" }}>
+          {t.leadHint}
+        </div>
+
+        {panel === "how" && (
           <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 12, padding: 12, marginBottom: 10, fontSize: 12, lineHeight: 1.55, color: "#cbd5e1" }}>
             {t.howSteps.map((s, i) => <div key={i} style={{ marginBottom: i < 3 ? 5 : 0 }}>{s}</div>)}
           </div>
         )}
 
-        {/* 5 Document Modes */}
+        {panel === "plans" && (
+          <div style={{ background: "#0b1326", border: "1px solid rgba(245,158,11,0.35)", borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12 }}>
+            <div style={{ fontWeight: 800, color: "#fbbf24", marginBottom: 8 }}>{t.plansTitle}</div>
+            <div style={{ background: "#060b19", border: "1px solid #1e293b", borderRadius: 9, padding: 9, marginBottom: 8, color: "#cbd5e1" }}>{t.planFreeRow}</div>
+            <div style={{ background: "#060b19", border: "1px solid #1e293b", borderRadius: 9, padding: 9, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <div>
+                <div style={{ fontWeight: 800, color: "#f8fafc" }}>{t.planPersTitle}</div>
+                <div style={{ fontSize: 11, color: "#94a3b8" }}>{t.planPersDesc}</div>
+              </div>
+              <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#10b981", color: "#042f2e", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $2.99</a>
+            </div>
+            <div style={{ background: "#060b19", border: "1px solid #1e293b", borderRadius: 9, padding: 9, marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <div>
+                <div style={{ fontWeight: 800, color: "#f8fafc" }}>{t.planFamTitle}</div>
+                <div style={{ fontSize: 11, color: "#94a3b8" }}>{t.planFamDesc}</div>
+              </div>
+              <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" onClick={() => playClick(760)} style={{ padding: "7px 11px", borderRadius: 8, background: "#f59e0b", color: "#1c1917", fontWeight: 800, fontSize: 11, textDecoration: "none", whiteSpace: "nowrap" }}>{t.planPayBtn} $5.99</a>
+            </div>
+            <div style={{ fontSize: 11, color: "#5eead4" }}>{t.planKeyNote}</div>
+          </div>
+        )}
+
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
           {catsOrder.map((c) => (
             <button
@@ -258,17 +285,16 @@ export default function App() {
           ))}
         </div>
 
-        {/* Camera, Upload & Instant Demo Card */}
         <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 16, padding: 14, marginBottom: 12 }}>
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" onChange={handleFilePick} style={{ display: "none" }} />
           <input ref={fileRef} type="file" accept="image/*,application/pdf" onChange={handleFilePick} style={{ display: "none" }} />
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             <button onClick={() => { playClick(700); cameraRef.current?.click(); }} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px", borderRadius: 11, border: "1px solid #2dd4bf", background: "rgba(45,212,191,0.14)", color: "#5eead4", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>
-              <Camera size={17} /> {t.pickCamera}
+              <Camera size={17} /> <span>{t.pickCamera}</span>
             </button>
             <button onClick={() => { playClick(700); fileRef.current?.click(); }} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px", borderRadius: 11, border: "1px solid #334155", background: "#0f172a", color: "#e2e8f0", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>
-              <Upload size={17} /> {t.pickFile}
+                <Upload size={17} /> <span>{t.pickFile}</span>
             </button>
           </div>
 
@@ -280,16 +306,16 @@ export default function App() {
                   <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{fileName}</span>
                 </div>
                 <button onClick={handleClear} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontSize: 11 }}>
-                  <RotateCcw size={13} /> {t.clearBtn}
+                  <RotateCcw size={13} /> <span>{t.clearBtn}</span>
                 </button>
               </div>
               {previewUrl && <img src={previewUrl} alt="Preview" style={{ width: "100%", maxHeight: 170, objectFit: "contain", borderRadius: 8, marginTop: 8 }} />}
             </div>
           )}
 
-                    {fileB64 && (
+          {fileB64 && (
             <button onClick={handleScan} disabled={loading} style={{ width: "100%", marginTop: 10, padding: "13px", borderRadius: 11, border: "none", background: loading ? "#1e293b" : "linear-gradient(135deg, #10b981 0%, #0d9488 100%)", color: loading ? "#94a3b8" : "#042f2e", fontWeight: 900, fontSize: 14, cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-              {loading ? <Loader2 size={18} /> : <Sparkles size={18} />}
+              {loading ? <Loader2 size={17} /> : <Sparkles size={17} />}
               <span>{loading ? t.scanning : t.scanBtn}</span>
             </button>
           )}
@@ -363,19 +389,38 @@ export default function App() {
           </div>
         )}
 
-        <footer style={{ textAlign: "center", fontSize: 11, color: "#64748b", paddingTop: 6, borderTop: "1px solid #0f172a" }}>
-          <div style={{ marginBottom: 4 }}>
-            <a href="https://atolshield.online" target="_blank" rel="noreferrer" style={{ color: "#94a3b8", textDecoration: "none" }}>Terms of Service</a>
-            {" · "}
-            <a href="https://atolshield.online" target="_blank" rel="noreferrer" style={{ color: "#94a3b8", textDecoration: "none" }}>Privacy Policy</a>
-            {" · "}
-            <a href="https://atolshield.online" target="_blank" rel="noreferrer" style={{ color: "#94a3b8", textDecoration: "none" }}>Refund Policy</a>
+        <footer style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #1e293b", textAlign: "center", fontSize: 11.5, color: "#94a3b8" }}>
+          <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px", border: "1px solid #1e293b", borderRadius: 10, background: "#0f172a", color: "#cbd5e1", fontSize: 12, textDecoration: "none", marginBottom: 12 }}>
+            <span>Secure checkout by <b style={{ color: "#f8fafc" }}>AgentaOS</b></span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#eb001b", display: "inline-block" }} />
+              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#f79e1b", display: "inline-block", marginLeft: -4 }} />
+            </span>
+            <span style={{ color: "#38bdf8", fontWeight: 900, fontStyle: "italic", fontSize: 11 }}>VISA</span>
+          </a>
+
+          <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
+            <button onClick={() => { playClick(620); setLegal(legal === "terms" ? "none" : "terms"); }} style={{ background: "none", border: "none", color: "#cbd5e1", textDecoration: "underline", cursor: "pointer", fontSize: 11.5 }}>Terms of Service</button>
+            <span>·</span>
+            <button onClick={() => { playClick(620); setLegal(legal === "privacy" ? "none" : "privacy"); }} style={{ background: "none", border: "none", color: "#cbd5e1", textDecoration: "underline", cursor: "pointer", fontSize: 11.5 }}>Privacy Policy</button>
+            <span>·</span>
+            <button onClick={() => { playClick(620); setLegal(legal === "refund" ? "none" : "refund"); }} style={{ background: "none", border: "none", color: "#cbd5e1", textDecoration: "underline", cursor: "pointer", fontSize: 11.5 }}>Refund Policy</button>
           </div>
+
+          {legal !== "none" && (
+            <div style={{ textAlign: "left", background: "#0b1326", border: "1px solid #1e293b", borderRadius: 10, padding: 11, marginBottom: 10, color: "#cbd5e1", lineHeight: 1.5 }}>
+              {legal === "terms" && "ATOL DOC SCANNER Terms: Free tier includes 3 document scans/day. Personal ($2.99/mo, 500 scans, up to 2 devices) and Family ($5.99/mo, 2,000 scans, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited."}
+              {legal === "privacy" && "Privacy Policy (Zero-Retention): Uploaded photos and PDFs are transmitted over HTTPS and analyzed strictly in volatile RAM without saving files to disk or databases. Personal ID numbers are masked automatically."}
+              {legal === "refund" && "ATOL DOC SCANNER Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online."}
+            </div>
+          )}
+
           <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
         </footer>
       </div>
     </div>
   );
-}
+                }
+      
 
                   
