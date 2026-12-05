@@ -153,6 +153,11 @@ export default function App() {
 
   const catsOrder: DocCategory[] = ["contract", "receipt", "medical", "translate", "auto"];
   const isAdmin = plan === "ADMIN";
+  const isAndroidApp =
+    typeof window !== "undefined" &&
+    (new URLSearchParams(window.location.search).get("twa") === "1" ||
+      (window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent)));
+  
     
 
   return (
@@ -219,7 +224,7 @@ export default function App() {
           ))}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isAndroidApp ? "1fr" : "1fr 1fr", gap: 8, marginBottom: 10 }}>
           <button
             onClick={() => { playClick(660); setPanel((p) => (p === "how" ? "none" : "how")); }}
             style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid #1e293b", background: "#0b1326", color: "#f8fafc", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
@@ -227,14 +232,17 @@ export default function App() {
             <HelpCircle size={14} style={{ color: "#2dd4bf" }} />
             <span>{t.howTitle}</span>
           </button>
-          <button
-            onClick={() => { playClick(700); setPanel((p) => (p === "plans" ? "none" : "plans")); }}
-            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid rgba(245,158,11,0.45)", background: "rgba(245,158,11,0.12)", color: "#fbbf24", fontSize: 12, fontWeight: 800, cursor: "pointer" }}
-          >
-            <CreditCard size={14} />
-            <span>✦ {t.plansBtn}</span>
-          </button>
+          {!isAndroidApp && (
+            <button
+              onClick={() => { playClick(700); setPanel((p) => (p === "plans" ? "none" : "plans")); }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid rgba(245,158,11,0.45)", background: "rgba(245,158,11,0.12)", color: "#fbbf24", fontSize: 12, fontWeight: 800, cursor: "pointer" }}
+            >
+              <CreditCard size={14} />
+              <span>✦ {t.plansBtn}</span>
+            </button>
+          )}
         </div>
+        
 
         <div style={{ textAlign: "center", fontSize: 12, color: "#cbd5e1", lineHeight: 1.4, marginBottom: 11, padding: "0 6px" }}>
           {t.leadHint}
@@ -246,7 +254,8 @@ export default function App() {
           </div>
         )}
 
-        {panel === "plans" && (
+        {!isAndroidApp && panel === "plans" && (
+      
           <div style={{ background: "#0b1326", border: "1px solid rgba(245,158,11,0.35)", borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12 }}>
             <div style={{ fontWeight: 800, color: "#fbbf24", marginBottom: 8 }}>{t.plansTitle}</div>
             <div style={{ background: "#060b19", border: "1px solid #1e293b", borderRadius: 9, padding: 9, marginBottom: 8, color: "#cbd5e1" }}>{t.planFreeRow}</div>
@@ -390,14 +399,17 @@ export default function App() {
         )}
 
         <footer style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #1e293b", textAlign: "center", fontSize: 11.5, color: "#94a3b8" }}>
-          <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px", border: "1px solid #1e293b", borderRadius: 10, background: "#0f172a", color: "#cbd5e1", fontSize: 12, textDecoration: "none", marginBottom: 12 }}>
-            <span>Secure checkout by <b style={{ color: "#f8fafc" }}>AgentaOS</b></span>
-            <span style={{ display: "inline-flex", alignItems: "center" }}>
-              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#eb001b", display: "inline-block" }} />
-              <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#f79e1b", display: "inline-block", marginLeft: -4 }} />
-            </span>
-            <span style={{ color: "#38bdf8", fontWeight: 900, fontStyle: "italic", fontSize: 11 }}>VISA</span>
-          </a>
+          {!isAndroidApp && (
+            <a href={"https://" + "agentaos.ai"} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 14px", border: "1px solid #1e293b", borderRadius: 10, background: "#0f172a", color: "#cbd5e1", fontSize: 12, textDecoration: "none", marginBottom: 12 }}>
+              <span>Secure checkout by <b style={{ color: "#f8fafc" }}>AgentaOS</b></span>
+              <span style={{ display: "inline-flex", alignItems: "center" }}>
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#eb001b", display: "inline-block" }} />
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#f79e1b", display: "inline-block", marginLeft: -4 }} />
+              </span>
+              <span style={{ color: "#38bdf8", fontWeight: 900, fontStyle: "italic", fontSize: 11 }}>VISA</span>
+            </a>
+          )}
+          
 
           <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
             <button onClick={() => { playClick(620); setLegal(legal === "terms" ? "none" : "terms"); }} style={{ background: "none", border: "none", color: "#cbd5e1", textDecoration: "underline", cursor: "pointer", fontSize: 11.5 }}>Terms of Service</button>
