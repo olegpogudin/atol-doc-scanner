@@ -20,10 +20,12 @@ function playClick(freq = 640) {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
     osc.connect(gain);
     gain.connect(ctx.destination);
+    osc.onended = () => { ctx.close().catch(() => {}); };
     osc.start();
     osc.stop(ctx.currentTime + 0.06);
   } catch {}
 }
+
 
 const DEMO_RESULTS: Record<"trap" | "safe", DocScanResult> = {
   trap: {
@@ -74,6 +76,7 @@ export default function App() {
 
   const cameraRef = useRef<HTMLInputElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const scanAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => { recordVisit(); }, []);
   useEffect(() => { localStorage.setItem("atol_doc_lang", lang); }, [lang]);
@@ -90,43 +93,60 @@ export default function App() {
   const handleSaveKey = () => {
     playClick(760);
     const trimmed = keyInput.trim();
-    setApiKey(trimmed); setSavedKey(trimmed);
+    setApiKey(trimmed);
+    setSavedKey(trimmed);
     if (trimmed) setPanel("none");
   };
 
   const handleResetKey = () => {
     playClick(460);
     setKeyInput(""); setApiKey(""); setSavedKey(""); setPlan("FREE"); setKeyError("");
+    try { localStorage.removeItem("atol_shield_key"); } catch {}
   };
 
   const handleFilePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
+    e.target.value = "";
     if (!f) return;
     playClick(700);
-    setError(""); setResult(null); setFileName(f.name); setMimeType(f.type || "image/jpeg");
+    setError(""); setResult(null);
+    const resolvedMime = f.type || (f.name.toLowerCase().endsWith(".pdf") ? "application/pdf" : "image/jpeg");
+    setFileName(f.name); setMimeType(resolvedMime);
     try {
       const b64 = await fileToBase64(f);
       setFileB64(b64);
-      setPreviewUrl(f.type.startsWith("image/") ? b64 : "");
+      setPreviewUrl(resolvedMime.startsWith("image/") ? b64 : "");
     } catch (err: any) { setError(err?.message || "File read error"); }
   };
 
   const handleScan = async () => {
     if (!fileB64 || loading) return;
+    scanAbortRef.current?.abort();
+    const ctrl = new AbortController();
+    scanAbortRef.current = ctrl;
     playClick(720);
     setLoading(true); setError("");
     try {
-      const res = await scanDocument(fileB64, mimeType, `${lang} (focus: ${category})`, apiKey);
+      const res = await scanDocument(fileB64, mimeType, `${lang} (focus: ${category})`, apiKey, ctrl.signal);
+      if (ctrl.signal.aborted) return;
       setResult(res);
       playClick(880);
-    } catch (err: any) { setError(err?.message || "Scan failed"); }
-    finally { setLoading(false); }
+    } catch (err: any) {
+      if (ctrl.signal.aborted || err?.name === "AbortError") return;
+      setError(err?.message || "Scan failed");
+    } finally {
+      if (!ctrl.signal.aborted) setLoading(false);
+    }
   };
 
   const handleClear = () => {
+    scanAbortRef.current?.abort();
+    scanAbortRef.current = null;
     playClick(500);
+    setLoading(false);
     setFileName(""); setMimeType(""); setFileB64(""); setPreviewUrl(""); setResult(null); setError("");
   };
+
 
   const handleDemo = (kind: "trap" | "safe") => {
     playClick(kind === "trap" ? 560 : 780);
@@ -151,12 +171,18 @@ export default function App() {
     return { text: t.riskSafe, bg: "rgba(16,185,129,0.16)", border: "#10b981", color: "#6ee7b7" };
   };
 
-  const catsOrder: DocCategory[] = ["contract", "receipt", "medical", "translate", "auto"];
-  const isAdmin = plan === "ADMIN";
-  const isAndroidApp =
-    typeof window !== "undefined" &&
-    (new URLSearchParams(window.location.search).get("twa") === "1" ||
-      (window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent)));
+  const isAndroidApp = (() => {
+    if (typeof window === "undefined") return false;
+    try {
+      if (new URLSearchParams(window.location.search).get("twa") === "1") {
+        sessionStorage.setItem("atol_twa", "1");
+        return true;
+      }
+      if (sessionStorage.getItem("atol_twa") === "1") return true;
+    } catch {}
+    return window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent);
+  })();
+  
   
     
 
@@ -423,9 +449,12 @@ export default function App() {
 
           {legal !== "none" && (
             <div style={{ textAlign: "left", background: "#0b1326", border: "1px solid #1e293b", borderRadius: 10, padding: 11, marginBottom: 10, color: "#cbd5e1", lineHeight: 1.5 }}>
-              {legal === "terms" && "ATOL DOC SCANNER Terms: Free tier includes 3 document scans/day. Personal ($2.99/mo, 500 scans, up to 2 devices) and Family ($5.99/mo, 2,000 scans, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited."}
-              {legal === "privacy" && "Privacy Policy (Zero-Retention): Uploaded photos and PDFs are transmitted over HTTPS and analyzed strictly in volatile RAM without saving files to disk or databases. Personal ID numbers are masked automatically."}
-              {legal === "refund" && "ATOL DOC SCANNER Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online."}
+            {legal === "terms" && (isAndroidApp
+              ? "ATOL DOC SCANNER Terms: Free tier includes 3 document scans/day. Extended usage is unlocked via an existing personal Access Key. Automated scraping or key sharing outside tier limits is prohibited."
+              : "ATOL DOC SCANNER Terms: Free tier includes 3 document scans/day. Personal ($2.99/mo, 500 scans, up to 2 devices) and Family ($5.99/mo, 2,000 scans, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited.")}
+            {legal === "privacy" && "Privacy Policy (Zero-Retention): Uploaded photos and PDFs are transmitted over encrypted HTTPS to our backend and processed via Google Gemini API solely for real-time analysis in volatile RAM without saving files to disk, databases, or AI training sets. Personal ID numbers are masked automatically."}
+            {legal === "refund" && "ATOL DOC SCANNER Refund Policy: Digital access keys are delivered immediately upon activation. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online."}
+              
             </div>
           )}
 
