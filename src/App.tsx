@@ -190,6 +190,8 @@ export default function App() {
     } catch {}
     return window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent);
   })();
+  const isAdmin = plan === "ADMIN";
+  const catsOrder: DocCategory[] = ["contract", "receipt", "medical", "translate", "auto"];
   
   
     
