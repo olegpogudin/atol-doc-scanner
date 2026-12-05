@@ -6,11 +6,19 @@ import {
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
 import { DocCategory, getCopy, LangCode, LANGUAGES } from "./i18n";
 
+let sharedAudioCtx: AudioContext | null = null;
+
 function playClick(freq = 640) {
   try {
     const Ctx = window.AudioContext || (window as any).webkitAudioContext;
     if (!Ctx) return;
-    const ctx = new Ctx();
+    if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+      sharedAudioCtx = new Ctx();
+    }
+    if (sharedAudioCtx.state === "suspended") {
+      void sharedAudioCtx.resume();
+    }
+    const ctx = sharedAudioCtx;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "triangle";
@@ -20,11 +28,11 @@ function playClick(freq = 640) {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
     osc.connect(gain);
     gain.connect(ctx.destination);
-    osc.onended = () => { ctx.close().catch(() => {}); };
     osc.start();
     osc.stop(ctx.currentTime + 0.06);
   } catch {}
 }
+
 
 
 const DEMO_RESULTS: Record<"trap" | "safe", DocScanResult> = {
