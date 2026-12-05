@@ -14,6 +14,16 @@ export interface CopyPack {
   howTitle: string;
   howSteps: string[];
   leadHint: string;
+  plansBtn: string;
+  plansTitle: string;
+  planFreeRow: string;
+  planPersTitle: string;
+  planPersDesc: string;
+  planFamTitle: string;
+  planFamDesc: string;
+  planPayBtn: string;
+  planKeyNote: string;
+  
   
   cats: Record<DocCategory, string>;
   keyPlaceholder: string;
@@ -51,6 +61,16 @@ const EN: CopyPack = {
     "4. Free tier includes 3 scans/day; enter an ATOL SHIELD key for unlimited scans.",
   ],
   leadHint: "Check any contract, receipt, bill, or medical instruction before signing or paying",
+  plansBtn: "Plans",
+  plansTitle: "ATOL DOC SCANNER · Plans",
+  planFreeRow: "• Free ($0/mo): 3 scans/day, photo & PDF analysis + red-flag check.",
+  planPersTitle: "Personal ($2.99/mo)",
+  planPersDesc: "500 scans/mo, priority speed, up to 2 devices.",
+  planFamTitle: "Family ($5.99/mo)",
+  planFamDesc: "2,000 scans/mo, up to 5 family devices.",
+  planPayBtn: "Pay",
+  planKeyNote: "Already have an ATOL SHIELD key? Enter it in the key menu for full unlimited access.",
+  
   
   cats: { auto: "Auto Detect", contract: "Contract / Legal", receipt: "Receipt / Bill", medical: "Medical / Manual", translate: "Translate / Plain" },
   keyPlaceholder: "ATOL SHIELD Key (optional for unlimited)",
@@ -77,6 +97,16 @@ const UK: CopyPack = {
     "4. Безкоштовно доступно 3 скани/день; введіть ключ ATOL SHIELD для безліміту.",
   ],
   leadHint: "Перевірте договір, чек, платіжку чи інструкцію перед підписом або оплатою",
+  plansBtn: "Тарифи",
+  plansTitle: "ATOL DOC SCANNER · Тарифи",
+  planFreeRow: "• Free ($0/міс): 3 скани/день, розбір фото та PDF + пошук прихованих пасток.",
+  planPersTitle: "Personal ($2.99/міс)",
+  planPersDesc: "500 сканів/міс, пріоритетна швидкість, до 2 пристроїв.",
+  planFamTitle: "Family ($5.99/міс)",
+  planFamDesc: "2 000 сканів/міс, до 5 сімейних пристроїв.",
+  planPayBtn: "Оплатити",
+  planKeyNote: "Вже маєте ключ ATOL SHIELD? Введіть його у меню ключа для повного доступу без доплат.",
+
   
   cats: { auto: "Автовибір", contract: "Договір / Юр.", receipt: "Чек / Рахунок", medical: "Мед. / Інструкція", translate: "Переклад / Суть" },
   keyPlaceholder: "Ключ ATOL SHIELD (для безліміту)",
