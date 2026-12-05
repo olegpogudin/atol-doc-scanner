@@ -100,7 +100,8 @@ export async function scanDocument(
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (apiKey.trim()) headers["X-API-Key"] = apiKey.trim();
 
-  const res = await fetch(`${API_BASE}/api/v1/doc-scan`, {
+  const res = await fetch(`${API_BASE}/api/doc-scan`, {
+      
     method: "POST",
     headers,
     body: JSON.stringify({
