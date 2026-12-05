@@ -5,10 +5,9 @@ import {
 } from "lucide-react";
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
 import { DocCategory, getCopy, LangCode, LANGUAGES } from "./i18n";
-
 let sharedAudioCtx: AudioContext | null = null;
 
-function playClick(freq = 640) {
+function playClick(_freq = 620) {
   try {
     const Ctx = window.AudioContext || (window as any).webkitAudioContext;
     if (!Ctx) return;
@@ -22,16 +21,17 @@ function playClick(freq = 640) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + 0.045);
-    gain.gain.setValueAtTime(0.06, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+    osc.frequency.setValueAtTime(620, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.035);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + 0.06);
+    osc.stop(ctx.currentTime + 0.04);
   } catch {}
 }
+
 
 
 
