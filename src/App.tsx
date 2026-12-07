@@ -228,7 +228,84 @@ export default function App() {
         <div style={{ textAlign: "center", padding: "6px 10px", borderRadius: 10, marginBottom: 10, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.35)", color: "#fbbf24", fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
           {t.mission}
         </div>
-
+        {(() => {
+          const anonMap: Record<string, { title: string; body: string }> = {
+            en: {
+              title: "YOUR ANONYMITY IN ECOSYSTEM ATOL IS GUARANTEED",
+              body: "We do not require personal data, accounts, or passwords to access our services. Your email is used solely once to deliver your access key and is never stored. Please keep your key secure — we cannot recover lost keys without compromising your privacy.",
+            },
+            uk: {
+              title: "ВАША АНОНІМНІСТЬ В ECOSYSTEM ATOL ГАРАНТОВАНА",
+              body: "Нам не потрібні ваші персональні дані, акаунти чи паролі для входу. Ваш email використовується одноразово виключно для доставки ключа доступу. Будь ласка, надійно зберігайте ключ — ми не зберігаємо дублікати заради вашої приватності.",
+            },
+            ru: {
+              title: "ВАША АНОНИМНОСТЬ В ECOSYSTEM ATOL ГАРАНТИРОВАНА",
+              body: "Нам не нужны ваши персональные данные, аккаунты или пароли для входа. Ваш email используется однократно исключительно для доставки ключа доступа. Пожалуйста, надёжно берегите ключ от утери — ради вашей приватности мы не храним персональные профили.",
+            },
+            pl: {
+              title: "TWOJA ANONIMOWOŚĆ W ECOSYSTEM ATOL JEST GWARANTOWANA",
+              body: "Nie wymagamy danych osobowych, kont ani haseł do korzystania z usług. Twój e-mail służy jednorazowo wyłącznie do dostarczenia klucza dostępu. Prosimy chronić klucz przed utratą — nie przechowujemy kopii w trosce o Twoją prywatność.",
+            },
+            de: {
+              title: "IHRE ANONYMITÄT IM ECOSYSTEM ATOL IST GARANTIERT",
+              body: "Wir benötigen keine persönlichen Daten, Konten oder Passwörter für den Zugang. Ihre E-Mail wird nur einmalig zur Zustellung Ihres Zugangsschlüssels verwendet. Bitte bewahren Sie Ihren Schlüssel sicher auf — wir speichern keine Kopien.",
+            },
+            fr: {
+              title: "VOTRE ANONYMAT DANS ECOSYSTEM ATOL EST GARANTI",
+              body: "Nous n’exigeons aucune donnée personnelle, compte ou mot de passe. Votre e-mail est utilisé une seule fois uniquement pour livrer votre clé d’accès. Veuillez conserver votre clé en lieu sûr — nous ne conservons aucun double.",
+            },
+            es: {
+              title: "SU ANONIMATO EN ECOSYSTEM ATOL ESTÁ GARANTIZADO",
+              body: "No requerimos datos personales, cuentas ni contraseñas para acceder. Su correo electrónico se utiliza una sola vez únicamente para entregar su clave de acceso. Guarde su clave de forma segura — no almacenamos copias por su privacidad.",
+            },
+            it: {
+              title: "IL TUO ANONIMATO IN ECOSYSTEM ATOL È GARANTITO",
+              body: "Non richiediamo dati personali, account o password per l’accesso. La tua email viene utilizzata una sola volta esclusivamente per inviare la chiave di accesso. Conserva con cura la tua chiave — non conserviamo copie per la tua privacy.",
+            },
+            ja: {
+              title: "ECOSYSTEM ATOL における匿名性は完全に保証されます",
+              body: "サービスの利用に個人情報、アカウント、パスワードは一切不要です。メールアドレスはアクセスキーの送付に一度だけ使用され、保存されません。プライバシー保護のため再発行はできませんので、キーは大切に保管してください。",
+            },
+            zh: {
+              title: "ECOSYSTEM ATOL 全面保障您的匿名性",
+              body: "使用我们的服务无需任何个人资料、账号或密码。您的电子邮箱仅用于一次性发送访问密钥，绝不留存。为保护您的隐私，我们不保存密钥备份，请妥善保管您的密钥以防丢失。",
+            },
+            ko: {
+              title: "ECOSYSTEM ATOL에서 귀하의 익명성은 철저히 보장됩니다",
+              body: "서비스 이용을 위해 개인정보, 계정 또는 비밀번호가 필요하지 않습니다. 이메일은 액세스 키 전달을 위해 단 한 번만 사용되며 저장되지 않습니다. 개인정보 보호를 위해 키 사본을 보관하지 않으니 분실에 유의해 주세요.",
+            },
+            th: {
+              title: "รับประกันความเป็นนิรนามของคุณใน ECOSYSTEM ATOL",
+              body: "เราไม่ต้องการข้อมูลส่วนบุคคล บัญชี หรือรหัสผ่านในการเข้าใช้งาน อีเมลของคุณจะถูกใช้เพียงครั้งเดียวเพื่อส่งคีย์การเข้าถึงเท่านั้น โปรดเก็บรักษาคีย์ของคุณไว้อย่างปลอดภัย เราไม่เก็บสำเนาเพื่อความเป็นส่วนตัวของคุณ",
+            },
+            hi: {
+              title: "ECOSYSTEM ATOL में आपकी गोपनीयता की पूरी गारंटी है",
+              body: "हमारी सेवाओं के उपयोग के लिए व्यक्तिगत डेटा, खाते या पासवर्ड की आवश्यकता नहीं है। आपका ईमेल केवल एक बार एक्सेस कुंजी भेजने के लिए उपयोग किया जाता है और सहेजा नहीं जाता। कृपया अपनी कुंजी सुरक्षित रखें — हम आपकी गोपनीयता के लिए इसकी प्रतियां नहीं रखते।",
+            },
+          };
+          const b = anonMap[lang] || anonMap.en;
+          return (
+            <div
+              style={{
+                marginBottom: 10,
+                padding: "10px 12px",
+                borderRadius: 12,
+                border: "1px solid rgba(45, 212, 191, 0.35)",
+                background: "rgba(13, 28, 36, 0.72)",
+                textAlign: "left",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 6, fontSize: 11, fontWeight: 800, letterSpacing: "0.04em", color: "#5eead4", marginBottom: 5 }}>
+                <span style={{ flexShrink: 0 }}>🛡️</span>
+                <span>{b.title}</span>
+              </div>
+              <div style={{ fontSize: 11.5, lineHeight: 1.45, color: "#fde68a" }}>
+                {b.body}
+              </div>
+            </div>
+          );
+        })()}
+        
         {panel === "key" && (
           <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 12, padding: 10, marginBottom: 10 }}>
             <div style={{ display: "flex", gap: 6 }}>
