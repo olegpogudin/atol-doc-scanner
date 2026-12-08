@@ -57,16 +57,23 @@ const DEMO_RESULTS: Record<"trap" | "safe", DocScanResult> = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState<LangCode>(() => {
-    const saved = localStorage.getItem("atol_doc_lang") as LangCode | null;
-    if (saved && LANGUAGES.some((l) => l.code === saved)) return saved;
+    const [lang, setLang] = useState<LangCode>(() => {
+    try {
+      const saved = localStorage.getItem("atol_doc_lang") as LangCode | null;
+      if (saved && LANGUAGES.some((l) => l.code === saved)) return saved;
+    } catch {}
     const nav = (navigator.language || "en").slice(0, 2).toLowerCase() as LangCode;
     return LANGUAGES.some((l) => l.code === nav) ? nav : "en";
   });
 
   const t = getCopy(lang);
-  const [apiKey, setApiKey] = useState<string>(() => getSavedKey() || localStorage.getItem("atol_shield_key") || "");
-  const [keyInput, setKeyInput] = useState<string>(() => getSavedKey() || localStorage.getItem("atol_shield_key") || "");
+  const [apiKey, setApiKey] = useState<string>(() => {
+    try { return getSavedKey() || localStorage.getItem("atol_shield_key") || ""; } catch { return getSavedKey(); }
+  });
+  const [keyInput, setKeyInput] = useState<string>(() => {
+    try { return getSavedKey() || localStorage.getItem("atol_shield_key") || ""; } catch { return getSavedKey(); }
+  });
+
   const [panel, setPanel] = useState<"none" | "key" | "how" | "plans">("none");
   const [legal, setLegal] = useState<"none" | "terms" | "privacy" | "refund">("none");
   const [category, setCategory] = useState<DocCategory>("auto");
@@ -87,7 +94,8 @@ export default function App() {
   const scanAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => { recordVisit(); }, []);
-  useEffect(() => { localStorage.setItem("atol_doc_lang", lang); }, [lang]);
+  useEffect(() => { try { localStorage.setItem("atol_doc_lang", lang); } catch {} }, [lang]);
+
 
   useEffect(() => {
     let cancelled = false;
