@@ -379,24 +379,39 @@ export default function App() {
           ))}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: isAndroidApp ? "1fr" : "1fr 1fr", gap: 8, marginBottom: 10 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isAndroidApp ? "1fr" : "1fr 1fr", gap: 8, marginBottom: 12 }}>
           <button
             onClick={() => { playClick(660); setPanel((p) => (p === "how" ? "none" : "how")); }}
-            style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid #1e293b", background: "#0b1326", color: "#f8fafc", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 10px",
+              borderRadius: 12,
+              border: "1px solid rgba(56, 189, 248, 0.5)",
+              background: "linear-gradient(180deg, rgba(12, 74, 110, 0.95) 0%, rgba(8, 47, 73, 0.98) 100%)",
+              boxShadow: "inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 4px 0 #082f49, 0 6px 14px rgba(14, 165, 233, 0.28)",
+              color: "#e0f2fe", fontSize: 12.5, fontWeight: 800, cursor: "pointer"
+            }}
           >
-            <HelpCircle size={14} style={{ color: "#2dd4bf" }} />
+            <HelpCircle size={14} />
             <span>{t.howTitle}</span>
           </button>
           {!isAndroidApp && (
             <button
               onClick={() => { playClick(700); setPanel((p) => (p === "plans" ? "none" : "plans")); }}
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px", borderRadius: 10, border: "1px solid rgba(245,158,11,0.45)", background: "rgba(245,158,11,0.12)", color: "#fbbf24", fontSize: 12, fontWeight: 800, cursor: "pointer" }}
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 10px",
+                borderRadius: 12,
+                border: "1px solid rgba(251, 191, 36, 0.55)",
+                background: "linear-gradient(180deg, rgba(120, 53, 15, 0.95) 0%, rgba(69, 26, 3, 0.98) 100%)",
+                boxShadow: "inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)",
+                color: "#fef08a", fontSize: 12.5, fontWeight: 800, cursor: "pointer"
+              }}
             >
               <CreditCard size={14} />
               <span>✦ {t.plansBtn}</span>
             </button>
           )}
         </div>
+
         
 
         <div style={{ textAlign: "center", fontSize: 12, color: "#cbd5e1", lineHeight: 1.4, marginBottom: 11, padding: "0 6px" }}>
@@ -456,11 +471,31 @@ export default function App() {
           <input ref={fileRef} type="file" accept="image/*,application/pdf" onChange={handleFilePick} style={{ display: "none" }} />
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-            <button onClick={() => { playClick(700); cameraRef.current?.click(); }} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px", borderRadius: 11, border: "1px solid #2dd4bf", background: "rgba(45,212,191,0.14)", color: "#5eead4", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>
+            <button
+              onClick={() => { playClick(700); cameraRef.current?.click(); }}
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px",
+                borderRadius: 12,
+                border: "1px solid rgba(52, 211, 153, 0.58)",
+                background: "linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)",
+                boxShadow: "inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.3)",
+                color: "#a7f3d0", fontWeight: 800, fontSize: 13, cursor: "pointer"
+              }}
+            >
               <Camera size={17} /> <span>{t.pickCamera}</span>
             </button>
-            <button onClick={() => { playClick(700); fileRef.current?.click(); }} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px", borderRadius: 11, border: "1px solid #334155", background: "#0f172a", color: "#e2e8f0", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>
-                <Upload size={17} /> <span>{t.pickFile}</span>
+            <button
+              onClick={() => { playClick(700); fileRef.current?.click(); }}
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 8px",
+                borderRadius: 12,
+                border: "1px solid rgba(56, 189, 248, 0.55)",
+                background: "linear-gradient(180deg, rgba(12, 74, 110, 0.96) 0%, rgba(8, 47, 73, 0.99) 100%)",
+                boxShadow: "inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 4px 0 #082f49, 0 6px 14px rgba(14, 165, 233, 0.28)",
+                color: "#e0f2fe", fontWeight: 800, fontSize: 13, cursor: "pointer"
+              }}
+            >
+              <Upload size={17} /> <span>{t.pickFile}</span>
             </button>
           </div>
 
@@ -480,16 +515,54 @@ export default function App() {
           )}
 
           {fileB64 && (
-            <button onClick={handleScan} disabled={loading} style={{ width: "100%", marginTop: 10, padding: "13px", borderRadius: 11, border: "none", background: loading ? "#1e293b" : "linear-gradient(135deg, #10b981 0%, #0d9488 100%)", color: loading ? "#94a3b8" : "#042f2e", fontWeight: 900, fontSize: 14, cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+            <button
+              onClick={handleScan}
+              disabled={loading}
+              style={{
+                width: "100%", marginTop: 12, padding: "13px", borderRadius: 12,
+                border: loading ? "1px solid rgba(56, 189, 248, 0.45)" : "1px solid rgba(110, 231, 183, 0.7)",
+                background: loading
+                  ? "linear-gradient(180deg, rgba(12, 74, 110, 0.85) 0%, rgba(8, 47, 73, 0.95) 100%)"
+                  : "linear-gradient(180deg, rgba(16, 185, 129, 0.98) 0%, rgba(5, 150, 105, 0.99) 100%)",
+                boxShadow: loading
+                  ? "inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49"
+                  : "inset 0 1px 0 rgba(209, 250, 229, 0.4), 0 4px 0 #064e3b, 0 6px 18px rgba(16, 185, 129, 0.38)",
+                color: loading ? "#7dd3fc" : "#ffffff", fontWeight: 900, fontSize: 14,
+                cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8
+              }}
+            >
               {loading ? <Loader2 size={17} /> : <Sparkles size={17} />}
               <span>{loading ? t.scanning : t.scanBtn}</span>
             </button>
           )}
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
-            <button onClick={() => handleDemo("trap")} style={{ padding: "8px", borderRadius: 9, border: "1px solid rgba(239,68,68,0.4)", background: "rgba(239,68,68,0.1)", color: "#fca5a5", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>{t.testTrap}</button>
-            <button onClick={() => handleDemo("safe")} style={{ padding: "8px", borderRadius: 9, border: "1px solid rgba(16,185,129,0.4)", background: "rgba(16,185,129,0.1)", color: "#6ee7b7", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>{t.testSafe}</button>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 12 }}>
+            <button
+              onClick={() => handleDemo("trap")}
+              style={{
+                padding: "10px 8px", borderRadius: 12,
+                border: "1px solid rgba(251, 113, 133, 0.55)",
+                background: "linear-gradient(180deg, rgba(136, 19, 55, 0.95) 0%, rgba(76, 5, 25, 0.98) 100%)",
+                boxShadow: "inset 0 1px 0 rgba(254, 205, 211, 0.28), 0 4px 0 #4c0519, 0 6px 14px rgba(244, 63, 94, 0.28)",
+                color: "#fecdd3", fontSize: 12, fontWeight: 800, cursor: "pointer"
+              }}
+            >
+              {t.testTrap}
+            </button>
+            <button
+              onClick={() => handleDemo("safe")}
+              style={{
+                padding: "10px 8px", borderRadius: 12,
+                border: "1px solid rgba(52, 211, 153, 0.55)",
+                background: "linear-gradient(180deg, rgba(6, 95, 70, 0.95) 0%, rgba(2, 44, 34, 0.98) 100%)",
+                boxShadow: "inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.28)",
+                color: "#a7f3d0", fontSize: 12, fontWeight: 800, cursor: "pointer"
+              }}
+            >
+              {t.testSafe}
+            </button>
           </div>
+
 
           <div style={{ marginTop: 9, fontSize: 11, color: "#64748b", textAlign: "center" }}>{t.zeroRetention}</div>
         </div>
