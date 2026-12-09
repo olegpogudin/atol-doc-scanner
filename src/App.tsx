@@ -209,29 +209,63 @@ export default function App() {
       <style>{`@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }`}</style>
       <div style={{ maxWidth: 520, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="/icon-512.png" alt="ATOL" style={{ width: 42, height: 42, borderRadius: 11, border: "1px solid rgba(45,212,191,0.35)" }} />
-            <div>
-              <div style={{ fontWeight: 900, fontSize: 17, letterSpacing: "0.03em", color: "#34d399" }}>ATOL DOC SCANNER</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#34d399", marginTop: 2 }}>
-                <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10b981", animation: "pulseDot 1.6s infinite" }} />
-                <span>{t.activeLabel} · PLAN: {plan}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+            <img src="/icon-512.png" alt="ATOL" style={{ width: 42, height: 42, borderRadius: 11, flexShrink: 0, objectFit: "cover", border: "1px solid rgba(52, 211, 153, 0.45)", boxShadow: "0 0 16px rgba(52, 211, 153, 0.25)" }} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{
+                fontWeight: 900,
+                fontSize: 17.5,
+                letterSpacing: "0.02em",
+                lineHeight: 1.1,
+                background: "linear-gradient(180deg, #a7f3d0 0%, #34d399 45%, #059669 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 1px 0 #064e3b) drop-shadow(0 2px 0 #022c22) drop-shadow(0 5px 10px rgba(16, 185, 129, 0.4))"
+              }}>
+                ATOL DOC SCANNER
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4, flexWrap: "wrap" }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399", display: "inline-block", animation: "pulseDot 1.6s infinite", flexShrink: 0 }} />
+                <span style={{
+                  fontSize: 13.5,
+                  fontWeight: 900,
+                  color: "#34d399",
+                  letterSpacing: "0.04em",
+                  textShadow: "0 1px 0 #064e3b, 0 2px 6px rgba(16, 185, 129, 0.4)"
+                }}>
+                  {t.activeLabel}
+                </span>
+                <span style={{ fontSize: 10.5, fontWeight: 800, color: "#7dd3fc", letterSpacing: "0.04em" }}>
+                  · PLAN: {plan}
+                </span>
               </div>
             </div>
           </div>
+
           <button
             onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
             style={{
-              display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 999,
-              border: isAdmin ? "1px solid #f59e0b" : plan === "FREE" ? "1px solid #334155" : "1px solid #10b981",
-              background: isAdmin ? "rgba(245,158,11,0.14)" : plan === "FREE" ? "#0f172a" : "rgba(16,185,129,0.18)",
-              color: isAdmin ? "#fbbf24" : plan === "FREE" ? "#cbd5e1" : "#6ee7b7", fontWeight: 800, fontSize: 11, cursor: "pointer",
+              display: "inline-flex", alignItems: "center", gap: 5, padding: "8px 12px", borderRadius: 11, flexShrink: 0,
+              border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.65)" : plan === "FREE" ? "rgba(56, 189, 248, 0.45)" : "rgba(52, 211, 153, 0.6)"}`,
+              background: isAdmin
+                ? "linear-gradient(180deg, rgba(120, 53, 15, 0.96) 0%, rgba(69, 26, 3, 0.99) 100%)"
+                : plan === "FREE"
+                  ? "linear-gradient(180deg, rgba(30, 58, 95, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%)"
+                  : "linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)",
+              boxShadow: isAdmin
+                ? "inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)"
+                : plan === "FREE"
+                  ? "inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49, 0 6px 14px rgba(2, 132, 199, 0.25)"
+                  : "inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.3)",
+              color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0",
+              fontSize: 12, fontWeight: 800, cursor: "pointer"
             }}
           >
-            <KeyRound size={13} />
+            <KeyRound size={14} />
             <span>{plan === "FREE" ? "KEY" : plan}</span>
           </button>
         </div>
+
 
         <div style={{ textAlign: "center", padding: "6px 10px", borderRadius: 10, marginBottom: 10, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.35)", color: "#fbbf24", fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
           {t.mission}
