@@ -5,7 +5,9 @@ import {
 } from "lucide-react";
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
 import { DocCategory, getCopy, LangCode, LANGUAGES } from "./i18n";
+import { AtolHumanGate } from "./components/AtolHumanGate";
 let sharedAudioCtx: AudioContext | null = null;
+
 
 function playClick(_freq = 620) {
   try {
@@ -204,8 +206,10 @@ export default function App() {
   
     
 
-  return (
+    return (
+    <AtolHumanGate isTwa={typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1')} productName="ATOL DOC SCANNER">
     <div style={{ minHeight: "100vh", background: "#060b19", color: "#e2e8f0", padding: "14px 12px 32px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
+      
       <style>{`@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }`}</style>
       <div style={{ maxWidth: 520, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
@@ -663,9 +667,11 @@ export default function App() {
           <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
         </footer>
       </div>
-    </div>
+        </div>
+    </AtolHumanGate>
   );
-                }
+}
+
       
 
                   
