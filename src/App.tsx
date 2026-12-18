@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  AlertTriangle, Camera, Check, CheckCircle2, Copy, CreditCard, FileText,
-  HelpCircle, KeyRound, Loader2, RotateCcw, Sparkles, Upload,
+  AlertTriangle, Camera, Check, CheckCircle2, Copy, CreditCard, Download, FileText,
+  HelpCircle, KeyRound, Loader2, RotateCcw, Share2, Sparkles, Upload,
 } from "lucide-react";
+
+
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
 import { DocCategory, getCopy, LangCode, LANGUAGES } from "./i18n";
 import { AtolHumanGate } from "./components/AtolHumanGate";
@@ -171,17 +173,63 @@ export default function App() {
     setError(""); setResult(DEMO_RESULTS[kind]);
   };
 
-  const handleCopyReport = () => {
-    if (!result) return;
-    playClick(820);
+  const buildReportText = () => {
+    if (!result) return "";
     const lines = [
       `ATOL DOC SCANNER — ${result.doc_type} [${result.risk_level}]`,
       `${t.totalAmount}: ${result.total_amount}`,
       `${t.summaryTitle}: ${result.summary}`,
-      ...(result.hidden_traps.length ? [`${t.trapsTitle}: ${result.hidden_traps.join("; ")}`] : []),
+      ...(result.key_points.length ? [`${t.keyPointsTitle}:\n- ${result.key_points.join("\n- ")}`] : []),
+      ...(result.hidden_traps.length ? [`${t.trapsTitle}:\n- ${result.hidden_traps.join("\n- ")}`] : []),
     ];
-    navigator.clipboard?.writeText(lines.join("\n")).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {});
+    return lines.join("\n\n");
   };
+
+  const handleCopyReport = () => {
+    const report = buildReportText();
+    if (!report) return;
+    playClick(820);
+    navigator.clipboard?.writeText(report).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }).catch(() => {});
+  };
+
+  const handleDownloadReport = () => {
+    const report = buildReportText();
+    if (!report) return;
+    playClick(820);
+    const safeName = (fileName ? fileName.replace(/\.[^.]+$/, "") : "atol_doc") + "_report.txt";
+    const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = safeName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShareReport = async () => {
+    const report = buildReportText();
+    if (!report) return;
+    playClick(820);
+    const safeName = (fileName ? fileName.replace(/\.[^.]+$/, "") : "atol_doc") + "_report.txt";
+    try {
+      const file = new File([report], safeName, { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: safeName });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: safeName, text: report });
+        return;
+      }
+      handleDownloadReport();
+    } catch {}
+  };
+
 
   const riskBadge = (level: DocScanResult["risk_level"]) => {
     if (level === "WARNING") return { text: t.riskWarning, bg: "rgba(239,68,68,0.16)", border: "#ef4444", color: "#fca5a5" };
@@ -575,18 +623,25 @@ export default function App() {
 
         {result && (
           <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 16, padding: 14, marginBottom: 14 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 999, background: riskBadge(result.risk_level).bg, border: `1px solid ${riskBadge(result.risk_level).border}`, color: riskBadge(result.risk_level).color }}>
-                {riskBadge(result.risk_level).text}
-              </span>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                {result.duration_ms && <span style={{ fontSize: 11, color: "#64748b" }}>{(result.duration_ms / 1000).toFixed(2)}s</span>}
-                <button onClick={handleCopyReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#cbd5e1", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
-                  {copied ? <Check size={12} style={{ color: "#10b981" }} /> : <Copy size={12} />}
-                  <span>{copied ? t.copiedBtn : t.copyBtn}</span>
-                </button>
-              </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+            <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 999, background: riskBadge(result.risk_level).bg, border: `1px solid ${riskBadge(result.risk_level).border}`, color: riskBadge(result.risk_level).color }}>
+              {riskBadge(result.risk_level).text}
+            </span>
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
+              {result.duration_ms && <span style={{ fontSize: 11, color: "#64748b" }}>{(result.duration_ms / 1000).toFixed(2)}s</span>}
+              <button onClick={handleDownloadReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#38bdf8", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+                <Download size={12} /> <span>Download</span>
+              </button>
+              <button onClick={handleShareReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#34d399", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+                <Share2 size={12} /> <span>Share</span>
+              </button>
+              <button onClick={handleCopyReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#cbd5e1", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
+                {copied ? <Check size={12} style={{ color: "#10b981" }} /> : <Copy size={12} />}
+                <span>{copied ? t.copiedBtn : t.copyBtn}</span>
+              </button>
             </div>
+          </div>
+
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
               <div style={{ background: "#060b19", padding: 9, borderRadius: 9, border: "1px solid #1e293b" }}>
