@@ -627,20 +627,9 @@ export default function App() {
             <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 999, background: riskBadge(result.risk_level).bg, border: `1px solid ${riskBadge(result.risk_level).border}`, color: riskBadge(result.risk_level).color }}>
               {riskBadge(result.risk_level).text}
             </span>
-            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }}>
-              {result.duration_ms && <span style={{ fontSize: 11, color: "#64748b" }}>{(result.duration_ms / 1000).toFixed(2)}s</span>}
-              <button onClick={handleDownloadReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#38bdf8", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
-                <Download size={12} /> <span>Download</span>
-              </button>
-              <button onClick={handleShareReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#34d399", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
-                <Share2 size={12} /> <span>Share</span>
-              </button>
-              <button onClick={handleCopyReport} style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 7, border: "1px solid #334155", background: "#0f172a", color: "#cbd5e1", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>
-                {copied ? <Check size={12} style={{ color: "#10b981" }} /> : <Copy size={12} />}
-                <span>{copied ? t.copiedBtn : t.copyBtn}</span>
-              </button>
-            </div>
+                        {result.duration_ms && <span style={{ fontSize: 11, color: "#64748b" }}>{(result.duration_ms / 1000).toFixed(2)}s</span>}
           </div>
+            
 
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
@@ -684,8 +673,30 @@ export default function App() {
                 </div>
               )}
             </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 12 }}>
+              <button
+                onClick={handleCopyReport}
+                style={{ padding: "9px 8px", borderRadius: 10, border: "1px solid #334155", background: "#070b14", color: "#e2e8f0", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              >
+                {copied ? `✓ ${t.copiedBtn}` : t.copyBtn}
+              </button>
+              <button
+                onClick={handleDownloadReport}
+                style={{ padding: "9px 8px", borderRadius: 10, border: "1px solid #0284c766", background: "#0c4a6e66", color: "#bae6fd", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              >
+                Download
+              </button>
+              <button
+                onClick={handleShareReport}
+                style={{ padding: "9px 8px", borderRadius: 10, border: "1px solid #10b98166", background: "#065f4666", color: "#a7f3d0", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              >
+                Share
+              </button>
+            </div>
           </div>
         )}
+
 
         <footer style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #1e293b", textAlign: "center", fontSize: 11.5, color: "#94a3b8" }}>
           {!isAndroidApp && (
