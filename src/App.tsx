@@ -6,7 +6,8 @@ import {
 
 
 import { DocScanResult, fetchWhoAmI, fileToBase64, getSavedKey, recordVisit, scanDocument, setSavedKey } from "./api";
-import { DocCategory, getCopy, LangCode, LANGUAGES } from "./i18n";
+import { DocCategory, getCopy, getDemoCopy, LangCode, LANGUAGES } from "./i18n";
+
 import { AtolHumanGate } from "./components/AtolHumanGate";
 let sharedAudioCtx: AudioContext | null = null;
 
@@ -170,8 +171,14 @@ export default function App() {
 
   const handleDemo = (kind: "trap" | "safe") => {
     playClick(kind === "trap" ? 560 : 780);
-    setError(""); setResult(DEMO_RESULTS[kind]);
+    setError("");
+    const d = getDemoCopy(lang);
+    setResult(kind === "trap"
+      ? { doc_type: d.trapType, risk_level: "WARNING", summary: d.trapSummary, total_amount: "$1,788.00 / yr", key_points: d.trapPoints, hidden_traps: d.trapFlags, duration_ms: 420 }
+      : { doc_type: d.safeType, risk_level: "SAFE", summary: d.safeSummary, total_amount: "$42.80", key_points: d.safePoints, hidden_traps: [], duration_ms: 380 }
+    );
   };
+
 
   const buildReportText = () => {
     if (!result) return "";
