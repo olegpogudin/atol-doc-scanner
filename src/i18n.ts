@@ -1,12 +1,13 @@
-export type LangCode = "en" | "uk" | "pl" | "de" | "fr" | "es" | "it" | "ja" | "zh" | "ko" | "th" | "hi";
+export type LangCode = "en" | "uk" | "pl" | "ru" | "de" | "fr" | "es" | "it" | "ja" | "zh" | "ko" | "th";
 export type DocCategory = "auto" | "contract" | "receipt" | "medical" | "translate";
 
 export const LANGUAGES: { code: LangCode; label: string }[] = [
   { code: "en", label: "EN" }, { code: "uk", label: "UK" }, { code: "pl", label: "PL" },
-  { code: "de", label: "DE" }, { code: "fr", label: "FR" }, { code: "es", label: "ES" },
-  { code: "it", label: "IT" }, { code: "ja", label: "JA" }, { code: "zh", label: "ZH" },
-  { code: "ko", label: "KO" }, { code: "th", label: "TH" }, { code: "hi", label: "HI" },
+  { code: "ru", label: "RU" }, { code: "de", label: "DE" }, { code: "fr", label: "FR" },
+  { code: "es", label: "ES" }, { code: "it", label: "IT" }, { code: "ja", label: "JA" },
+  { code: "zh", label: "ZH" }, { code: "ko", label: "KO" }, { code: "th", label: "TH" },
 ];
+
 
 export interface CopyPack {
   mission: string;
@@ -132,7 +133,8 @@ const EXTRA: Partial<Record<LangCode, Partial<CopyPack>>> = {
   zh: { howTitle: "使用说明", pickCamera: "拍照扫描", pickFile: "上传文件 / PDF", scanBtn: "分析文档", testTrap: "测试：陷阱合同", testSafe: "测试：正常小票", copyBtn: "复制报告" },
   ko: { howTitle: "사용 방법", pickCamera: "사진 촬영", pickFile: "파일 / PDF", scanBtn: "문서 분석", testTrap: "테스트: 함정 계약", testSafe: "테스트: 영수증", copyBtn: "보고서 복사" },
   th: { howTitle: "วิธีการทำงาน", pickCamera: "ถ่ายรูป", pickFile: "ไฟล์ / PDF", scanBtn: "วิเคราะห์เอกสาร", testTrap: "ทดสอบ: สัญญาแฝง", testSafe: "ทดสอบ: ใบเสร็จ", copyBtn: "คัดลอกรายงาน" },
-  hi: { howTitle: "यह कैसे काम करता है", pickCamera: "फ़ोटो लें", pickFile: "फ़ाइल / PDF", scanBtn: "दस्तावेज़ जांचें", testTrap: "टेस्ट: छिपी शर्तें", testSafe: "टेस्ट: सही रसीद", copyBtn: "रिपोर्ट कॉपी करें" },
+  ru: { mission: "ВАШ ЗАЩИТНИК ДОКУМЕНТОВ — наша миссия", activeLabel: "СКАНЕР АКТИВЕН", howTitle: "Как это работает", leadHint: "Проверьте договор, чек, счёт или медицинскую инструкцию перед подписью или оплатой", plansBtn: "Тарифы", cats: { auto: "Автовыбор", contract: "Договор / Юр.", receipt: "Чек / Счёт", medical: "Мед. / Инструкция", translate: "Перевод / Суть" }, keyPlaceholder: "Ключ ATOL SHIELD (для безлимита)", saveKey: "Активировать", resetKey: "Сбросить", pickCamera: "Сделать фото", pickFile: "Файл / PDF", scanBtn: "Проверить документ", scanning: "Сканирование в памяти...", testTrap: "Тест: Ловушка", testSafe: "Тест: Чистый чек", zeroRetention: "Zero-Retention: файлы обрабатываются в памяти и никогда не сохраняются.", docType: "Тип документа", totalAmount: "Общая сумма", summaryTitle: "Суть документа простым языком", keyPointsTitle: "Ключевые факты и условия", trapsTitle: "Скрытые ловушки и риски", noTraps: "Скрытых комиссий, ловушек и ошибок в расчётах не выявлено.", riskSafe: "БЕЗОПАСНО", riskAttention: "ТРЕБУЕТ ВНИМАНИЯ", riskWarning: "ВЫСОКИЙ РИСК / ЛОВУШКИ", clearBtn: "Очистить", copyBtn: "Копировать отчёт", copiedBtn: "Скопировано!" },
+
 };
 
 export function getCopy(lang: LangCode): CopyPack {
