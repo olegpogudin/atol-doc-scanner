@@ -267,64 +267,30 @@ export default function App() {
         
       
       <style>{`@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }`}</style>
-      <div style={{ maxWidth: 520, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-            <img src="/icon-512.png" alt="ATOL" style={{ width: 42, height: 42, borderRadius: 11, flexShrink: 0, objectFit: "cover", border: "1px solid rgba(52, 211, 153, 0.45)", boxShadow: "0 0 16px rgba(52, 211, 153, 0.25)" }} />
-            <div style={{ minWidth: 0 }}>
-              <div style={{
-                fontWeight: 900,
-                fontSize: 17.5,
-                letterSpacing: "0.02em",
-                lineHeight: 1.1,
-                background: "linear-gradient(180deg, #a7f3d0 0%, #34d399 45%, #059669 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 1px 0 #064e3b) drop-shadow(0 2px 0 #022c22) drop-shadow(0 5px 10px rgba(16, 185, 129, 0.4))"
-              }}>
-                ATOL DOC SCANNER
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4, flexWrap: "wrap" }}>
-                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399", display: "inline-block", animation: "pulseDot 1.6s infinite", flexShrink: 0 }} />
-                <span style={{
-                  fontSize: 13.5,
-                  fontWeight: 900,
-                  color: "#34d399",
-                  letterSpacing: "0.04em",
-                  textShadow: "0 1px 0 #064e3b, 0 2px 6px rgba(16, 185, 129, 0.4)"
-                }}>
-                  {t.activeLabel}
-                </span>
-                <span style={{ fontSize: 10.5, fontWeight: 800, color: "#7dd3fc", letterSpacing: "0.04em" }}>
-                  · PLAN: {plan}
-                </span>
-              </div>
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          
+        <div style={{ marginBottom: 10 }}>
+          <div style={{ borderRadius: 16, overflow: "hidden", border: "1px solid rgba(52, 211, 153, 0.35)", boxShadow: "0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(16, 185, 129, 0.16)", marginBottom: 8 }}>
+            <img src="/banner-doc-scanner.jpg" alt="ATOL DOC SCANNER" style={{ width: "100%", height: "auto", display: "block" }} />
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "6px 10px", borderRadius: 14, border: "1px solid rgba(52, 211, 153, 0.28)", background: "rgba(6, 17, 36, 0.88)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#34d399", display: "inline-block", animation: "pulseDot 1.6s infinite", flexShrink: 0 }} />
+              <span style={{ fontSize: 13, fontWeight: 900, color: "#34d399", letterSpacing: "0.05em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.activeLabel}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+              <span style={{ fontSize: 10.5, fontWeight: 800, color: "#fbbf24", padding: "4px 9px", borderRadius: 999, border: "1px solid rgba(251, 191, 36, 0.45)", background: "rgba(120, 53, 15, 0.32)", letterSpacing: "0.04em" }}>PLAN: {plan}</span>
+              <button
+                onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 999, border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.65)" : plan === "FREE" ? "rgba(56, 189, 248, 0.45)" : "rgba(52, 211, 153, 0.6)"}`, background: isAdmin ? "rgba(120, 53, 15, 0.75)" : plan === "FREE" ? "rgba(15, 23, 42, 0.9)" : "rgba(6, 78, 59, 0.85)", color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
+              >
+                <KeyRound size={12} />
+                <span>{plan === "FREE" ? "KEY" : plan}</span>
+              </button>
             </div>
           </div>
-
-          <button
-            onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 5, padding: "8px 12px", borderRadius: 11, flexShrink: 0,
-              border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.65)" : plan === "FREE" ? "rgba(56, 189, 248, 0.45)" : "rgba(52, 211, 153, 0.6)"}`,
-              background: isAdmin
-                ? "linear-gradient(180deg, rgba(120, 53, 15, 0.96) 0%, rgba(69, 26, 3, 0.99) 100%)"
-                : plan === "FREE"
-                  ? "linear-gradient(180deg, rgba(30, 58, 95, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%)"
-                  : "linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)",
-              boxShadow: isAdmin
-                ? "inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)"
-                : plan === "FREE"
-                  ? "inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49, 0 6px 14px rgba(2, 132, 199, 0.25)"
-                  : "inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.3)",
-              color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0",
-              fontSize: 12, fontWeight: 800, cursor: "pointer"
-            }}
-          >
-            <KeyRound size={14} />
-            <span>{plan === "FREE" ? "KEY" : plan}</span>
-          </button>
         </div>
+
       {(() => {
         const qsMap: Record<string, { title: string; steps: string }> = {
           en: { title: "⚡ Quick Start (3 Steps)", steps: "1. Choose document category below → 2. Take photo or upload PDF/image → 3. Tap Scan Document for instant AI check." },
@@ -765,7 +731,8 @@ export default function App() {
       </footer>
       </div>
       <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, background: "rgba(6, 11, 25, 0.94)", backdropFilter: "blur(10px)", borderTop: "1px solid #1e293b", padding: "9px 14px" }}>
-        <div style={{ maxWidth: 520, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+            
           <div style={{ fontSize: 12, color: "#94a3b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {plan === "FREE" ? "Free Tier (3/day)" : `Plan: ${plan}`} • <span style={{ color: "#cbd5e1", fontWeight: 600 }}>ATOL Network</span>
           </div>
