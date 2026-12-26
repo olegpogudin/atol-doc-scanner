@@ -263,7 +263,8 @@ export default function App() {
 
     return (
     <AtolHumanGate isTwa={typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1')} productName="ATOL DOC SCANNER">
-    <div style={{ minHeight: "100vh", background: "#060b19", color: "#e2e8f0", padding: "14px 12px 32px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "#060b19", color: "#e2e8f0", padding: "14px 12px 76px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
+        
       
       <style>{`@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }`}</style>
       <div style={{ maxWidth: 520, margin: "0 auto" }}>
@@ -324,6 +325,29 @@ export default function App() {
             <span>{plan === "FREE" ? "KEY" : plan}</span>
           </button>
         </div>
+      {(() => {
+        const qsMap: Record<string, { title: string; steps: string }> = {
+          en: { title: "⚡ Quick Start (3 Steps)", steps: "1. Choose document category below → 2. Take photo or upload PDF/image → 3. Tap Scan Document for instant AI check." },
+          uk: { title: "⚡ Швидкий старт (3 кроки)", steps: "1. Оберіть категорію документа нижче → 2. Зробіть фото або завантажте PDF/файл → 3. Натисніть «Сканувати» для миттєвої ШІ-перевірки." },
+          pl: { title: "⚡ Szybki start (3 kroki)", steps: "1. Wybierz kategorię dokumentu poniżej → 2. Zrób zdjęcie lub wgraj PDF/plik → 3. Kliknij Skanuj dokument, aby uzyskać wynik AI." },
+          ru: { title: "⚡ Быстрый старт (3 шага)", steps: "1. Выберите категорию документа ниже → 2. Сделайте фото или загрузите PDF/файл → 3. Нажмите «Сканировать» для мгновенной ИИ-проверки." },
+          de: { title: "⚡ Schnellstart (3 Schritte)", steps: "1. Dokumentkategorie unten wählen → 2. Foto aufnehmen oder PDF/Datei hochladen → 3. Auf Scannen tippen für sofortige KI-Prüfung." },
+          fr: { title: "⚡ Démarrage rapide (3 étapes)", steps: "1. Choisissez la catégorie ci-dessous → 2. Prenez une photo ou importez un PDF/fichier → 3. Appuyez sur Scanner pour l'analyse IA." },
+          es: { title: "⚡ Inicio rápido (3 pasos)", steps: "1. Elige la categoría abajo → 2. Toma una foto o sube un PDF/archivo → 3. Pulsa Escanear para el análisis IA al instante." },
+          it: { title: "⚡ Avvio rapido (3 passaggi)", steps: "1. Scegli la categoria qui sotto → 2. Scatta una foto o carica un PDF/file → 3. Tocca Scansiona per la verifica AI immediata." },
+          ja: { title: "⚡ クイックスタート（3ステップ）", steps: "1. 下の書類カテゴリを選択 → 2. 写真を撮影またはPDF/ファイルをアップロード → 3. スキャンを押してAI即時診断。" },
+          zh: { title: "⚡ 快速开始（3步）", steps: "1. 在下方选择文档类别 → 2. 拍照或上传PDF/文件 → 3. 点击扫描即可获得AI即时核查。" },
+          ko: { title: "⚡ 빠른 시작 (3단계)", steps: "1. 아래에서 문서 유형 선택 → 2. 사진 촬영 또는 PDF/파일 업로드 → 3. 스캔을 눌러 즉시 AI 분석 확인." },
+          th: { title: "⚡ เริ่มต้นใช้งานด่วน (3 ขั้นตอน)", steps: "1. เลือกประเภทเอกสารด้านล่าง → 2. ถ่ายภาพหรืออัปโหลดไฟล์ PDF/รูปภาพ → 3. แตะสแกนเพื่อรับผลตรวจสอบจาก AI ทันที" }
+        };
+        const q = qsMap[lang] || qsMap.en;
+        return (
+          <div style={{ marginBottom: 10, padding: "10px 12px", borderRadius: 12, border: "1px solid rgba(52, 211, 153, 0.35)", background: "rgba(6, 78, 59, 0.28)", textAlign: "left" }}>
+            <div style={{ fontSize: 12, fontWeight: 800, color: "#34d399", marginBottom: 4 }}>{q.title}</div>
+            <div style={{ fontSize: 12, lineHeight: 1.45, color: "#e2e8f0" }}>{q.steps}</div>
+          </div>
+        );
+      })()}
 
 
         <div style={{ textAlign: "center", padding: "6px 10px", borderRadius: 10, marginBottom: 10, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.35)", color: "#fbbf24", fontSize: 11, fontWeight: 800, letterSpacing: "0.05em" }}>
@@ -738,10 +762,28 @@ export default function App() {
           )}
 
           <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
-        </footer>
+      </footer>
       </div>
+      <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, background: "rgba(6, 11, 25, 0.94)", backdropFilter: "blur(10px)", borderTop: "1px solid #1e293b", padding: "9px 14px" }}>
+        <div style={{ maxWidth: 520, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <div style={{ fontSize: 12, color: "#94a3b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {plan === "FREE" ? "Free Tier (3/day)" : `Plan: ${plan}`} • <span style={{ color: "#cbd5e1", fontWeight: 600 }}>ATOL Network</span>
+          </div>
+          <button
+            onClick={() => {
+              playClick(680);
+              setPanel((p) => (p === "key" ? "none" : "key"));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            style={{ padding: "8px 14px", borderRadius: 10, border: "1px solid rgba(52, 211, 153, 0.55)", background: "linear-gradient(180deg, #10b981 0%, #059669 100%)", color: "#022c22", fontWeight: 800, fontSize: 12.5, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}
+          >
+            {apiKey ? `Key: ${plan}` : "Access Key"}
+          </button>
         </div>
+      </div>
+    </div>
     </AtolHumanGate>
+
   );
 }
 
