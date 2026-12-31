@@ -274,6 +274,7 @@ export default function App() {
   
     
 
+  
     return (
     <AtolHumanGate isTwa={typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1')} productName="ATOL DOC SCANNER">
     <div style={{ minHeight: "100vh", background: "#060b19", color: "#e2e8f0", padding: "14px 12px 76px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
@@ -292,7 +293,10 @@ export default function App() {
               <span style={{ fontSize: 13, fontWeight: 900, color: "#34d399", letterSpacing: "0.05em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.activeLabel}</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
-              <span style={{ fontSize: 10.5, fontWeight: 800, color: "#fbbf24", padding: "4px 9px", borderRadius: 999, border: "1px solid rgba(251, 191, 36, 0.45)", background: "rgba(120, 53, 15, 0.32)", letterSpacing: "0.04em" }}>PLAN: {plan}</span>
+              {!isAndroidApp && (<span style={{ fontSize: 10.5, fontWeight: 800, color: "#fbbf24", padding: "4px 9px", borderRadius: 999, border: "1px solid rgba(251, 191, 36, 0.45)", background: "rgba(120, 53, 15, 0.32)", letterSpacing: "0.04em" }}>PLAN: {plan}</span>)}
+              
+              
+              
               <button
                 onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
                 style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 11px", borderRadius: 999, border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.7)" : plan === "FREE" ? "rgba(56, 189, 248, 0.65)" : "rgba(52, 211, 153, 0.7)"}`, background: isAdmin ? "linear-gradient(180deg, rgba(180, 83, 9, 0.9) 0%, rgba(120, 53, 15, 0.95) 100%)" : plan === "FREE" ? "linear-gradient(180deg, rgba(30, 58, 138, 0.85) 0%, rgba(15, 23, 42, 0.96) 100%)" : "linear-gradient(180deg, rgba(6, 95, 70, 0.9) 0%, rgba(6, 78, 59, 0.95) 100%)", boxShadow: isAdmin ? "0 3px 10px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25)" : plan === "FREE" ? "0 3px 10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22)" : "0 3px 10px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25)", color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
