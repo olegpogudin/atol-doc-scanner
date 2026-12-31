@@ -105,6 +105,12 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     if (!apiKey.trim()) { setPlan("FREE"); setKeyError(""); return; }
+    const lowInit = apiKey.trim().toLowerCase();
+    if (lowInit.startsWith("sg_") || lowInit.startsWith("cf_") || lowInit.startsWith("atol_lite_")) {
+      setPlan("FREE");
+      setKeyError("This key is for another ATOL app. Use a Doc Scanner or Ecosystem Bundle key.");
+      return;
+    }
     fetchWhoAmI(apiKey)
       .then((info) => { if (!cancelled) { setPlan(info.plan); setKeyError(""); } })
       .catch((err) => { if (!cancelled) { setPlan("FREE"); setKeyError(err.message || "Invalid key"); } });
@@ -114,10 +120,17 @@ export default function App() {
   const handleSaveKey = () => {
     playClick(760);
     const trimmed = keyInput.trim();
+    const low = trimmed.toLowerCase();
+    if (low.startsWith("sg_") || low.startsWith("cf_") || low.startsWith("atol_lite_")) {
+      setKeyError("This key is for another ATOL app. Use a Doc Scanner or Ecosystem Bundle key.");
+      return;
+    }
+    setKeyError("");
     setApiKey(trimmed);
     setSavedKey(trimmed);
     if (trimmed) setPanel("none");
   };
+
 
   const handleResetKey = () => {
     playClick(460);
