@@ -298,7 +298,8 @@ export default function App() {
                 style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 999, border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.65)" : plan === "FREE" ? "rgba(56, 189, 248, 0.45)" : "rgba(52, 211, 153, 0.6)"}`, background: isAdmin ? "rgba(120, 53, 15, 0.75)" : plan === "FREE" ? "rgba(15, 23, 42, 0.9)" : "rgba(6, 78, 59, 0.85)", color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
               >
                 <KeyRound size={12} />
-                <span>{plan === "FREE" ? "KEY" : plan}</span>
+                <span>{plan}</span>
+                
               </button>
             </div>
           </div>
