@@ -295,7 +295,8 @@ export default function App() {
               <span style={{ fontSize: 10.5, fontWeight: 800, color: "#fbbf24", padding: "4px 9px", borderRadius: 999, border: "1px solid rgba(251, 191, 36, 0.45)", background: "rgba(120, 53, 15, 0.32)", letterSpacing: "0.04em" }}>PLAN: {plan}</span>
               <button
                 onClick={() => { playClick(680); setPanel((p) => (p === "key" ? "none" : "key")); }}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 999, border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.65)" : plan === "FREE" ? "rgba(56, 189, 248, 0.45)" : "rgba(52, 211, 153, 0.6)"}`, background: isAdmin ? "rgba(120, 53, 15, 0.75)" : plan === "FREE" ? "rgba(15, 23, 42, 0.9)" : "rgba(6, 78, 59, 0.85)", color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 11px", borderRadius: 999, border: `1px solid ${isAdmin ? "rgba(251, 191, 36, 0.7)" : plan === "FREE" ? "rgba(56, 189, 248, 0.65)" : "rgba(52, 211, 153, 0.7)"}`, background: isAdmin ? "linear-gradient(180deg, rgba(180, 83, 9, 0.9) 0%, rgba(120, 53, 15, 0.95) 100%)" : plan === "FREE" ? "linear-gradient(180deg, rgba(30, 58, 138, 0.85) 0%, rgba(15, 23, 42, 0.96) 100%)" : "linear-gradient(180deg, rgba(6, 95, 70, 0.9) 0%, rgba(6, 78, 59, 0.95) 100%)", boxShadow: isAdmin ? "0 3px 10px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25)" : plan === "FREE" ? "0 3px 10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22)" : "0 3px 10px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25)", color: isAdmin ? "#fef08a" : plan === "FREE" ? "#e0f2fe" : "#a7f3d0", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
+
               >
                 <KeyRound size={12} />
                 <span>{plan}</span>
