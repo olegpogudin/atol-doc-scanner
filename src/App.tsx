@@ -430,7 +430,8 @@ export default function App() {
                 style={{ flex: 1, padding: "8px 10px", borderRadius: 8, border: "1px solid #334155", background: "#060b19", color: "#f8fafc", fontSize: 12 }}
               />
               <button onClick={handleSaveKey} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid #10b981", background: "rgba(16,185,129,0.2)", color: "#6ee7b7", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>{t.saveKey}</button>
-              {apiKey && <button onClick={handleResetKey} style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #ef4444", background: "rgba(239,68,68,0.15)", color: "#fca5a5", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>{t.resetKey}</button>}
+              {(apiKey || keyInput.trim()) && <button onClick={handleResetKey} style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #ef4444", background: "rgba(239,68,68,0.15)", color: "#fca5a5", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>{t.resetKey}</button>}
+              
             </div>
             {keyError && <div style={{ color: "#fca5a5", fontSize: 11, marginTop: 6 }}>{keyError}</div>}
           </div>
