@@ -142,8 +142,13 @@ export default function App() {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      setError("File too large (max 5 MB).");
+      return;
+    }
     playClick(700);
     setError(""); setResult(null);
+    
     const resolvedMime = f.type || (f.name.toLowerCase().endsWith(".pdf") ? "application/pdf" : "image/jpeg");
     setFileName(f.name); setMimeType(resolvedMime);
     try {
@@ -228,7 +233,8 @@ export default function App() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    
   };
 
   const handleShareReport = async () => {
@@ -256,8 +262,7 @@ export default function App() {
     if (level === "ATTENTION") return { text: t.riskAttention, bg: "rgba(245,158,11,0.16)", border: "#f59e0b", color: "#fcd34d" };
     return { text: t.riskSafe, bg: "rgba(16,185,129,0.16)", border: "#10b981", color: "#6ee7b7" };
   };
-
-  const isAndroidApp = (() => {
+  const [isAndroidApp] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
       if (new URLSearchParams(window.location.search).get("twa") === "1") {
@@ -266,8 +271,9 @@ export default function App() {
       }
       if (sessionStorage.getItem("atol_twa") === "1") return true;
     } catch {}
-    return window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent);
-  })();
+    return Boolean(window.matchMedia?.("(display-mode: standalone)").matches && /Android/i.test(navigator.userAgent));
+  });
+  
   const isAdmin = plan === "ADMIN";
   const catsOrder: DocCategory[] = ["contract", "receipt", "medical", "translate", "auto"];
   
@@ -536,7 +542,8 @@ export default function App() {
 
         <div style={{ background: "#0b1326", border: "1px solid #1e293b", borderRadius: 16, padding: 14, marginBottom: 12 }}>
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" onChange={handleFilePick} style={{ display: "none" }} />
-          <input ref={fileRef} type="file" accept="image/*,application/pdf" onChange={handleFilePick} style={{ display: "none" }} />
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={handleFilePick} style={{ display: "none" }} />
+          
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             <button
